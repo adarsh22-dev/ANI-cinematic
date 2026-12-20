@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="ANJAPPAR — Legendary Chettinad Tradition & Dum Pukht Heritage. Authentic wood-fire dum biryani and heirloom spices.">
+  <meta name="theme-color" content="#080706">
+  <title>ANJAPPAR — Chettinad Tradition & Dum Pukht Heritage</title>
+  
+  <!-- Google Fonts: Chonburi, Fraunces 900, Playfair Display, DM Sans, Plus Jakarta Sans, Cinzel -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Chonburi&family=Cinzel:wght@600;700;900&family=DM+Sans:ital,opsz,wght@0,9..40,300..800;1,9..40,300..800&family=Fraunces:ital,opsz,wght@0,9..144,800;0,9..144,900;1,9..144,800&family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Rozha+One&family=Noto+Serif+Devanagari:wght@400;600;700&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-theme="amber">
+
+  <!-- Subtle Film Grain Overlay -->
+  <div class="grain-overlay" aria-hidden="true"></div>
+
+  <!-- Custom Ambient Halo Lights -->
+  <div class="stage-ambient-light" id="stageAmbient" aria-hidden="true"></div>
+
+  <!-- ============================================================
+       01. PRELOADER (00:00 in reference video)
+       ============================================================ -->
+  <div id="preloader" class="preloader">
+    <div class="preloader-content">
+      <div class="preloader-icon">
+        <svg viewBox="0 0 100 100" class="handi-svg">
+          <path class="steam s1" d="M38,30 Q33,20 42,10" />
+          <path class="steam s2" d="M50,28 Q56,18 48,8" />
+          <path class="steam s3" d="M62,30 Q67,20 58,10" />
+          <ellipse cx="50" cy="40" rx="28" ry="6" class="pot-rim" />
+          <path d="M22,40 Q18,65 35,76 Q50,82 65,76 Q82,65 78,40 Z" class="pot-body" />
+          <path d="M22,40 Q50,46 78,40 Q50,34 22,40 Z" class="pot-dough-seal" />
+          <circle cx="50" cy="34" r="4" class="pot-knob" />
+        </svg>
+      </div>
+      <div class="preloader-number"><span id="loaderCount">0</span>%</div>
+      <p class="preloader-tag">LIFTING THE LID...</p>
+      <div class="preloader-progress-track">
+        <div id="loaderBar" class="preloader-progress-fill"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       02. FIXED TOP NAVBAR (Matches Mr. BIRIYANIWALA layout)
+       ============================================================ -->
+  <header class="navbar" id="navbar">
+    <a href="#heroTrack" class="brand-logo" aria-label="ANJAPPAR">
+      <span class="crown-icon">👑</span>
+      <span class="brand-name">ANJAPPAR</span>
+      <span class="brand-sub">· CHETTINAD TRADITION</span>
+    </a>
+
+    <nav class="nav-links" id="navLinks">
+      <a href="#heroTrack" class="nav-link active">THE DUM</a>
+      <a href="#spicesSection" class="nav-link">SPICES</a>
+      <a href="#tableSection" class="nav-link">MENU</a>
+      <a href="#stepsSection" class="nav-link">TANDOOR</a>
+      <a href="#reserveSection" class="nav-link">VISIT</a>
+    </nav>
+
+    <div class="nav-actions">
+      <!-- Hours status badge from video -->
+      <div class="status-badge-nav">
+        <span class="status-pulse-dot"></span>
+        <span>CLOSED · OPENS 12:30</span>
+      </div>
+
+      <!-- Call to Order / Table Reservation CTA -->
+      <a href="#reserveSection" class="nav-cta-btn">CALL TO ORDER ↗</a>
+
+      <!-- Mobile Menu Toggle -->
+      <button class="mobile-toggle" id="mobileToggle" aria-label="Open Navigation">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Quick Floating Reservation Pill -->
+  <aside class="floating-controls" aria-label="Reservation Controller">
+    <a href="#reserveSection" class="quick-pill-btn book-pill">
+      <span>RESERVE</span>
+      <span class="arrow">↗</span>
+    </a>
+  </aside>
+
+
+  <!-- ============================================================
+       03. SCROLL-PINNED DISH STAGE (Frame-By-Frame Video Scrub Engine)
+       The entire section is PINNED for 800vh!
+       As user scrolls down, 210 authentic frames scrub with 100% video fidelity!
+       ============================================================ -->
+  <section class="hero-scroll-track" id="heroTrack">
+    <div class="hero-sticky-stage" id="heroStickyStage">
+
+      <!-- Dynamic Ambient Halo (Glow shifts with chosen color palette) -->
+      <div class="dish-stage-halo" id="stageHalo"></div>
+
+      <!-- HTML5 Video Scrub Canvas: 210 Ultra-Crisp Frames directly from reference video -->
+      <div class="hero-canvas-wrap" id="heroCanvasWrap">
+        <canvas id="heroScrubCanvas" class="hero-scrub-canvas"></canvas>
+      </div>
+
+      <!-- Interactive Hotspots & Click Controls Overlay -->
+      <div class="hero-interactive-overlay" id="heroInteractiveOverlay">
+
+        <div class="hero-copy" id="heroCopy">
+          <div class="hero-copy-meta">
+            <span class="hero-copy-index" id="microIndex">01</span>
+            <span class="hero-copy-category" id="microCategory">SIGNATURE · DUM</span>
+          </div>
+          <h1 class="hero-copy-title" id="heroCopyTitle">Chicken Dum <em>Biryani</em></h1>
+          <p class="hero-copy-description" id="heroCopyDescription">Bone-in chicken and saffron basmati, sealed under dough and slow-cooked for ninety minutes.</p>
+          <button class="hero-copy-action" id="openDishBtnLabel" type="button" onclick="document.getElementById('openDishModalBtn').click()">CHICKEN DUM BIRYANI · RECIPE & HERITAGE</button>
+        </div>
+
+        <!-- Top Notification Pill -->
+        <!-- Left Column Hotspot (Over Price / "ON THE MENU →" to open dish modal) -->
+        <div class="overlay-left-col" style="position: absolute; left: 7.29%; top: 58%; width: 260px; height: 50px; pointer-events: auto;">
+          <button class="hotspot-recipe-btn" id="openDishModalBtn" title="Inspect Dish Recipe & Heritage Notes" style="width: 100%; height: 100%; opacity: 0; cursor: pointer; background: transparent; border: none;"></button>
+        </div>
+
+        <!-- Center Dish Click Target (opens dish details modal) -->
+        <div class="overlay-center-target" id="dishCenterTarget" title="Click to view details" style="position: absolute; top: 22%; left: 26%; width: 48%; height: 56%; cursor: pointer; pointer-events: auto; border-radius: 50%;"></div>
+
+        <!-- Right Column Hotspots (Precision hitboxes over THE TABLE 01-08 list) -->
+        <div class="overlay-right-menu-hotspots" id="tableHotspots" style="position: absolute; right: 5%; top: 27%; width: 22%; height: 44%; display: flex; flex-direction: column; justify-content: space-between; pointer-events: auto;">
+          <button class="table-hotspot-item active" data-dish="0" title="01 CHICKEN DUM BIRYANI" style="width: 100%; height: 38px; background: transparent; border: none; cursor: pointer; outline: none !important;"></button>
+          <button class="table-hotspot-item" data-dish="1" title="02 BUTTER CHICKEN" style="width: 100%; height: 38px; background: transparent; border: none; cursor: pointer; outline: none !important;"></button>
+          <button class="table-hotspot-item" data-dish="2" title="03 TANDOORI CHICKEN" style="width: 100%; height: 38px; background: transparent; border: none; cursor: pointer; outline: none !important;"></button>
+          <button class="table-hotspot-item" data-dish="3" title="04 LAMB SEEKH KEBAB" style="width: 100%; height: 38px; background: transparent; border: none; cursor: pointer; outline: none !important;"></button>
+          <button class="table-hotspot-item" data-dish="4" title="05 PANEER TIKKA" style="width: 100%; height: 38px; background: transparent; border: none; cursor: pointer; outline: none !important;"></button>
+          <button class="table-hotspot-item" data-dish="5" title="06 DAL MAKHANI" style="width: 100%; height: 38px; background: transparent; border: none; cursor: pointer; outline: none !important;"></button>
+          <button class="table-hotspot-item" data-dish="6" title="07 GARLIC BUTTER NAAN" style="width: 100%; height: 38px; background: transparent; border: none; cursor: pointer; outline: none !important;"></button>
+          <button class="table-hotspot-item" data-dish="7" title="08 MANGO LASSI" style="width: 100%; height: 38px; background: transparent; border: none; cursor: pointer; outline: none !important;"></button>
+        </div>
+
+        <!-- Bottom bar overlay (Hidden, rendered on canvas) -->
+        <div class="overlay-bottom-tip" style="display: none !important;"></div>
+
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       04. KINETIC TYPOGRAPHY SECTION (00:16 in reference video)
+       With inline graphic badges: 🍲 🌶️ 🪔
+       ============================================================ -->
+  <section class="story-section" id="storySection">
+    <div class="story-wrapper">
+      <div class="story-subhead">01 — THE CHETTINAD DUM RITUAL</div>
+      
+      <!-- Exact Kinetic Quote with inline icon badges -->
+      <p class="kinetic-text-block" id="kineticBlock">
+        Every handi starts the night before. Meat rests in <span class="text-icon-badge">🍲</span> yoghurt and red chilli, basmati is washed until the water runs clear, and <span class="text-icon-badge">🌶️</span> eleven whole spices are toasted until the kitchen smells like a wedding. Then we layer it, seal the lid with dough, and leave it <em>alone</em> on low fire. <span class="text-icon-badge">🪔</span> That is dum — the oldest tradition in Chettinad, and the only one we use.
+      </p>
+
+      <div class="story-signatures">
+        <div class="sig-col">
+          <div class="sig-number">128+</div>
+          <div class="sig-caption">YEARS OF CHETTINAD DUM</div>
+        </div>
+        <div class="sig-col">
+          <div class="sig-number">100%</div>
+          <div class="sig-caption">CLAY & CHARCOAL PURDA</div>
+        </div>
+        <div class="sig-col">
+          <div class="sig-number">0</div>
+          <div class="sig-caption">SHORTCUTS PERMITTED</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       05. HORIZONTAL PINNED SCROLL: 5 STEPS — ONE LID (00:17 in video)
+       Horizontal track slides as user scrolls vertically!
+       ============================================================ -->
+  <section class="horizontal-steps-track" id="stepsSection">
+    <div class="steps-sticky-wrapper" id="stepsSticky">
+      
+      <div class="steps-header-fixed">
+        <span class="steps-eyebrow">02 — FIVE STEPS — ONE LID</span>
+        <h2 class="steps-heading">The Craft of the <em>Handi</em></h2>
+      </div>
+
+      <!-- Horizontal scrolling filmstrip container -->
+      <div class="steps-filmstrip" id="stepsFilmstrip">
+        
+        <!-- Step 01 -->
+        <article class="step-card">
+          <div class="step-card-image">
+            <video class="step-card-video" autoplay muted loop playsinline src="assets/step_01_marinate.mp4"></video>
+            <span class="step-badge-pill">01 / 05</span>
+          </div>
+          <div class="step-card-body">
+            <h3>01 Marinate</h3>
+            <p>Whole cuts rest in cold spiced yogurt, pounded ginger-garlic paste, and crushed wild mint leaves for 24 hours.</p>
+          </div>
+        </article>
+
+        <!-- Step 02 -->
+        <article class="step-card">
+          <div class="step-card-image">
+            <video class="step-card-video" autoplay muted loop playsinline src="assets/step_02_parboil.mp4"></video>
+            <span class="step-badge-pill">02 / 05</span>
+          </div>
+          <div class="step-card-body">
+            <h3>02 Parboil</h3>
+            <p>Aged basmati boiled in salted, spiced botanical water and pulled at seventy percent. A grain should snap, not bend.</p>
+          </div>
+        </article>
+
+        <!-- Step 03 -->
+        <article class="step-card">
+          <div class="step-card-image">
+            <video class="step-card-video" autoplay muted loop playsinline src="assets/step_03_layer.mp4"></video>
+            <span class="step-badge-pill">03 / 05</span>
+          </div>
+          <div class="step-card-body">
+            <h3>03 Layer</h3>
+            <p>Meat below, rice above, then saffron milk, mint, coriander, caramelized birista and a spoon of cow ghee over every tier.</p>
+          </div>
+        </article>
+
+        <!-- Step 04 -->
+        <article class="step-card">
+          <div class="step-card-image">
+            <video class="step-card-video" autoplay muted loop playsinline src="assets/step_04_seal.mp4"></video>
+            <span class="step-badge-pill">04 / 05</span>
+          </div>
+          <div class="step-card-body">
+            <h3>04 Seal</h3>
+            <p>Hermetically sealed with a whole-wheat dough ring. No aroma escapes; every botanical drop recirculates into the rice.</p>
+          </div>
+        </article>
+
+        <!-- Step 05 -->
+        <article class="step-card">
+          <div class="step-card-image">
+            <video class="step-card-video" autoplay muted loop playsinline src="assets/step_05_fire.mp4"></video>
+            <span class="step-badge-pill">05 / 05</span>
+          </div>
+          <div class="step-card-body">
+            <h3>05 Low Fire</h3>
+            <p>Slowly nurtured over dying wood charcoal embers. The internal heat cooks the feast to silky, falling-off-the-bone tenderness.</p>
+          </div>
+        </article>
+
+      </div>
+
+      <!-- Scrubber progress below cards -->
+      <div class="steps-progress-bar">
+        <div class="steps-progress-fill" id="stepsProgressFill"></div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       06. PARALLAX BANNER (00:20 in reference video)
+       "Opened at the table. Never before."
+       ============================================================ -->
+  <section class="banner-parallax-section">
+    <div class="banner-image-wrap">
+      <img src="assets/dish_biryani_open.jpg" alt="Opened at table" class="banner-dish-img" id="bannerDishImg" />
+      <div class="banner-gradient-overlay"></div>
+    </div>
+    <div class="banner-text-overlay">
+      <h2 class="banner-title">Opened at the table.<br><em>Never before.</em></h2>
+      <p class="banner-sub">The ceremonial cracking of the wheat purda seal happens directly in front of your eyes.</p>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       08. ELEVEN SPICES (00:21 - 00:22 in reference video)
+       Exact 2-column layout: floating spices left, 11-spice ledger right!
+       ============================================================ -->
+  <section class="spices-section" id="spicesSection">
+    <div class="spices-wrapper">
+      
+      <!-- Left Column: Visual Spice Bowl -->
+      <div class="spices-visual-col">
+        <div class="spices-subhead">03 — IN THE DEGH · IN THE HANDI</div>
+        <h2 class="spices-heading">Eleven spices.<br><em>Toasted every morning.</em></h2>
+        <div class="floating-spices-frame">
+          <video class="spices-video" autoplay muted loop playsinline src="assets/spices_roasting.mp4"></video>
+          <div class="spice-glow-ring"></div>
+        </div>
+      </div>
+
+      <!-- Right Column: 11 Spices Detailed Ledger -->
+      <div class="spices-ledger-col">
+        <div class="spices-ledger-list">
+          
+          <div class="spice-row" data-num="01">
+            <div class="sr-left">
+              <span class="sr-num">01</span>
+              <h4>Kashmiri Saffron</h4>
+            </div>
+            <p class="sr-desc">Purest Mongra stigmas from Pampore fields. Imparts incandescent gold color and honeyed floral warmth.</p>
+          </div>
+
+          <div class="spice-row" data-num="02">
+            <div class="sr-left">
+              <span class="sr-num">02</span>
+              <h4>Green Cardamom</h4>
+            </div>
+            <p class="sr-desc">Bruised open and dropped into boiling basmati cauldron for cooling eucalyptus and mint sweetness.</p>
+          </div>
+
+          <div class="spice-row active" data-num="03">
+            <div class="sr-left">
+              <span class="sr-num">03</span>
+              <h4>Black Cardamom</h4>
+            </div>
+            <p class="sr-desc">Smoky and camphor-cool. One pod per handi, no more. Smoked over Himalayan sal wood fires.</p>
+          </div>
+
+          <div class="spice-row" data-num="04">
+            <div class="sr-left">
+              <span class="sr-num">04</span>
+              <h4>Clove</h4>
+            </div>
+            <p class="sr-desc">Warmth at the back of the throat, a second after you swallow. Natural eugenol bite that cuts through rich ghee.</p>
+          </div>
+
+          <div class="spice-row" data-num="05">
+            <div class="sr-left">
+              <span class="sr-num">05</span>
+              <h4>Cinnamon</h4>
+            </div>
+            <p class="sr-desc">Cassia bark, broken into the rice water so every grain carries it. Sweet woody fragrance without bitterness.</p>
+          </div>
+
+          <div class="spice-row" data-num="06">
+            <div class="sr-left">
+              <span class="sr-num">06</span>
+              <h4>Star Anise</h4>
+            </div>
+            <p class="sr-desc">A quiet liquorice sweetness that balances the chili. Anethole aromatics floating in the boiling rice stock.</p>
+          </div>
+
+          <div class="spice-row" data-num="07">
+            <div class="sr-left">
+              <span class="sr-num">07</span>
+              <h4>Bay Leaf (Tej Patta)</h4>
+            </div>
+            <p class="sr-desc">Two leaves, fried in the ghee first. They perfume the fat that coats the rice.</p>
+          </div>
+
+          <div class="spice-row" data-num="08">
+            <div class="sr-left">
+              <span class="sr-num">08</span>
+              <h4>Mace (Javitri)</h4>
+            </div>
+            <p class="sr-desc">The Chettinad signature. Delicate lacy outer aril with floral, ethereal warmth. Pulverized into fine dust.</p>
+          </div>
+
+          <div class="spice-row" data-num="09">
+            <div class="sr-left">
+              <span class="sr-num">09</span>
+              <h4>Shahi Jeera</h4>
+            </div>
+            <p class="sr-desc">Thinner and sweeter than common cumin. Worth the hunt. Bloomed in hot ghee with golden fried onions.</p>
+          </div>
+
+          <div class="spice-row" data-num="10">
+            <div class="sr-left">
+              <span class="sr-num">10</span>
+              <h4>Tellicherry Black Pepper</h4>
+            </div>
+            <p class="sr-desc">Sun-ripened berries crushed coarsely into the marinade to unlock intense fragrant piperine heat.</p>
+          </div>
+
+          <div class="spice-row" data-num="11">
+            <div class="sr-left">
+              <span class="sr-num">11</span>
+              <h4>Kewra Flower Mist</h4>
+            </div>
+            <p class="sr-desc">Steam-distilled screwpine flower water drizzled over saffron tiers right before the clay lid is sealed.</p>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       09. "THE WHOLE TABLE" MENU (00:23 - 00:24 in reference video)
+       With floating cursor plate image following mouse!
+       ============================================================ -->
+  <section class="table-section" id="tableSection">
+    
+    <!-- Floating cursor dish preview -->
+    <div class="cursor-dish-follower" id="cursorFollower" aria-hidden="true">
+      <img id="cursorFollowerImg" src="assets/dish_biryani_open.jpg" alt="Dish Preview" />
+      <div class="follower-glow"></div>
+    </div>
+
+    <div class="table-wrapper">
+      <div class="table-headline-row">
+        <h2 class="table-title">the whole table<span>.</span></h2>
+        <p class="table-subtitle">Eight dishes we would build the whole restaurant around. Hover to see them, or place an order below.</p>
+      </div>
+
+      <div class="menu-rows-container">
+        
+        <div class="table-dish-row" data-img="assets/dish_biryani_open.jpg" data-name="Chicken Dum Biryani" data-price="21.90">
+          <div class="td-num">01</div>
+          <div class="td-title">Chicken Dum Biryani</div>
+          <div class="td-desc">Bone-in chicken, saffron basmati, birista, salan & raita</div>
+          <div class="td-badge">SIGNATURE</div>
+          <div class="td-price">$21.90</div>
+        </div>
+
+        <div class="table-dish-row" data-img="assets/dish_makhani.jpg" data-name="Butter Chicken" data-price="22.90">
+          <div class="td-num">02</div>
+          <div class="td-title">Butter Chicken</div>
+          <div class="td-desc">Tandoor-charred chicken, tomato-makhani, cube of white butter</div>
+          <div class="td-badge">MOST ORDERED</div>
+          <div class="td-price">$22.90</div>
+        </div>
+
+        <div class="table-dish-row" data-img="assets/dish_tandoori.jpg" data-name="Tandoori Chicken" data-price="16.90">
+          <div class="td-num">03</div>
+          <div class="td-title">Tandoori Chicken</div>
+          <div class="td-desc">Twelve-hour marinade, Kashmiri chilli, charcoal fire, charred lemon</div>
+          <div class="td-badge">FROM TANDOOR</div>
+          <div class="td-price">$16.90</div>
+        </div>
+
+        <div class="table-dish-row" data-img="assets/dish_seekh.jpg" data-name="Lamb Seekh Kebab" data-price="18.90">
+          <div class="td-num">04</div>
+          <div class="td-title">Lamb Seekh Kebab</div>
+          <div class="td-desc">Hand-minced lamb on iron skewers, green chutney & pickled shallots</div>
+          <div class="td-badge">CHARCOAL</div>
+          <div class="td-price">$18.90</div>
+        </div>
+
+        <div class="table-dish-row" data-img="assets/dish_tikka.jpg" data-name="Paneer Tikka" data-price="17.90">
+          <div class="td-num">05</div>
+          <div class="td-title">Paneer Tikka</div>
+          <div class="td-desc">Fresh paneer, capsicum & onion, ajwain marinade over white embers</div>
+          <div class="td-badge">VEGETARIAN</div>
+          <div class="td-price">$17.90</div>
+        </div>
+
+        <div class="table-dish-row" data-img="assets/dish_dal.jpg" data-name="Dal Makhani" data-price="17.90">
+          <div class="td-num">06</div>
+          <div class="td-title">Dal Makhani</div>
+          <div class="td-desc">Black lentils simmered overnight, dairy cream, churned butter</div>
+          <div class="td-badge">SLOW-COOKED</div>
+          <div class="td-price">$17.90</div>
+        </div>
+
+        <div class="table-dish-row" data-img="assets/dish_naan.jpg" data-name="Garlic Butter Naan" data-price="5.50">
+          <div class="td-num">07</div>
+          <div class="td-title">Garlic Butter Naan</div>
+          <div class="td-desc">Blistered on the tandoor wall, garlic coriander, A2 cow ghee</div>
+          <div class="td-badge">BREAD</div>
+          <div class="td-price">$5.50</div>
+        </div>
+
+        <div class="table-dish-row" data-img="assets/dish_lassi.jpg" data-name="Mango Lassi" data-price="7.50">
+          <div class="td-num">08</div>
+          <div class="td-title">Mango Lassi</div>
+          <div class="td-desc">Alphonso mango churned with thick curd, cardamom and pistachio</div>
+          <div class="td-badge">SWEET</div>
+          <div class="td-price">$7.50</div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       10. THE TRINITY: BUTTER · GHEE · PATIENCE (00:26 in video)
+       ============================================================ -->
+  <section class="trinity-section">
+    <div class="trinity-wrapper">
+      <div class="trinity-header">
+        <span class="trinity-eyebrow">THE UNBROKEN TRINITY</span>
+        <h2>Butter. Ghee. <em>Patience.</em></h2>
+      </div>
+
+      <div class="trinity-cards">
+        <div class="t-card">
+          <div class="t-num">01</div>
+          <h3>Cultured Makkhan</h3>
+          <p>Hand-churned white butter made each dawn from whole cow's milk. Gentle, sweet lactic acidity that melts directly into hot curries.</p>
+        </div>
+        <div class="t-card">
+          <div class="t-num">02</div>
+          <h3>A2 Bilona Ghee</h3>
+          <p>Slowly clarified over firewood from fermented yogurt curd. Nutty, golden granules that carry the spice aromatics deep into every grain.</p>
+        </div>
+        <div class="t-card">
+          <div class="t-num">03</div>
+          <h3>Unrushed Patience</h3>
+          <p>Dum cannot be hurried. A six-hour dish cooked in twenty minutes is not Dum. We honor the slow breathing of embers and sealed pots.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       11. TABLE RESERVATIONS: "COME LIFT THE LID" (00:27 in video)
+       ============================================================ -->
+  <section class="reserve-section" id="reserveSection">
+    <div class="reserve-wrapper">
+      <div class="reserve-box">
+        <div class="reserve-text">
+          <span class="reserve-tag">TABLESIDE CEREMONY</span>
+          <h2>Come lift<br><em>the lid.</em></h2>
+          <p>Every table receives their dedicated sealed clay handi, cracked open hot tableside. Book your evening feast.</p>
+        </div>
+
+        <form class="reserve-form" id="resForm">
+          <div class="res-input-row">
+            <input type="text" id="guestName" placeholder="Full Name" required />
+            <input type="email" id="guestEmail" placeholder="Email Address" required />
+          </div>
+          <div class="res-input-row">
+            <input type="date" id="resDate" required />
+            <select id="resTime" required>
+              <option value="">Seating Time</option>
+              <option value="18:00">6:00 PM — Twilight Dum</option>
+              <option value="19:30">7:30 PM — Imperial Feast</option>
+              <option value="21:00">9:00 PM — Late Embers</option>
+            </select>
+          </div>
+          <div class="res-input-row">
+            <select id="resGuests" required>
+              <option value="2">2 Guests</option>
+              <option value="4" selected>4 Guests</option>
+              <option value="6">6 Guests (Courtyard Suite)</option>
+              <option value="8">8+ Guests (Royal Hall)</option>
+            </select>
+            <select id="resHall">
+              <option value="emperor">The Emperor's Court</option>
+              <option value="courtyard">The Saffron Courtyard</option>
+              <option value="chef">Chef's Charcoal Counter</option>
+            </select>
+          </div>
+          <button type="submit" class="res-submit-btn">RESERVE CEREMONIAL TABLE ↗</button>
+        </form>
+
+        <!-- Booking Success Confirmation Modal -->
+        <div class="booking-modal" id="bookingModal" aria-hidden="true">
+          <div class="booking-modal-card">
+            <div class="modal-seal-icon">🍲 ✦ 👑</div>
+            <h3>Your Handi is Sealed!</h3>
+            <p id="modalMsg">Your ceremonial booking is confirmed. We are setting the coals for your arrival.</p>
+            <div class="modal-ref-pill">BOOKING CODE: <span id="modalRefCode">ANJ-DUM-9482</span></div>
+            <button class="modal-close-btn" id="modalClose">CLOSE & RETURN</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       12. LUXURY FOOTER
+       ============================================================ -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="f-brand">
+        <div class="f-logo">ANJAPPAR<span>.</span></div>
+        <p>ANJAPPAR Chettinad Tradition & Dum Heritage. Preserving generations of slow-cooked authentic Tamil culinary royalty.</p>
+      </div>
+      <div class="f-links">
+        <h4>VISIT</h4>
+        <p>T. Nagar, Chennai<br>Karaikudi, Chettinad<br>Mayfair, London</p>
+      </div>
+      <div class="f-links">
+        <h4>TIMINGS</h4>
+        <p>Lunch: 12:00 PM – 3:30 PM<br>Dinner: 6:30 PM – 11:30 PM</p>
+      </div>
+      <div class="f-links">
+        <h4>HERITAGE</h4>
+        <a href="#heroTrack">The 8 Signature Dishes</a>
+        <a href="#stepsSection">5 Steps One Lid</a>
+        <a href="#spicesSection">11 Spices Ledger</a>
+      </div>
+    </div>
+    <div class="footer-foot">
+      <span>© 2026 ANJAPPAR · CHETTINAD TRADITION RESTAURANT</span>
+      <a href="#heroTrack" class="foot-top-link">BACK TO TOP ↑</a>
+    </div>
+    <div class="footer-giant-watermark" aria-hidden="true">Biriyani</div>
+  </footer>
+
+  <!-- ============================================================
+       13. DISH DETAIL & CULINARY HERITAGE MODAL
+       ============================================================ -->
+  <div class="dish-detail-modal" id="dishDetailModal" aria-hidden="true">
+    <div class="modal-backdrop" id="dishModalBackdrop"></div>
+    <div class="dish-detail-dialog">
+      <button class="dialog-close-btn" id="closeDishModalBtn" aria-label="Close dialog">✕</button>
+      <div class="dialog-grid">
+        <div class="dialog-media-col">
+          <div class="dialog-media-wrap">
+            <img id="dishModalImg" src="assets/clean_splashes/dish_01_open.jpg" alt="Dish Culinary Visual" class="dish-modal-media-img" />
+            <span class="heritage-culinary-badge">✨ DUM PUKHT CRAFT</span>
+          </div>
+        </div>
+        <div class="dialog-content-col">
+          <span class="dialog-num" id="dishModalNum">01 / 08</span>
+          <span class="dialog-badge" id="dishModalCategory">SIGNATURE · DUM</span>
+          <h3 class="dialog-title" id="dishModalTitle">Chicken Dum Biryani</h3>
+          <p class="dialog-desc" id="dishModalDesc">
+            Bone-in chicken and saffron basmati, sealed under dough and slow-cooked for ninety minutes. Served with salan and raita.
+          </p>
+          <div class="dialog-spices-box">
+            <span class="box-heading">KEY HERITAGE SPICES:</span>
+            <div class="box-spices-tags" id="dishModalSpices">
+              <span>Saffron</span><span>Green Cardamom</span><span>Star Anise</span><span>Black Cumin</span>
+            </div>
+          </div>
+          <div class="dialog-price-row">
+            <span class="dialog-price" id="dishModalPrice">$21.90</span>
+            <a href="#tableSection" class="dialog-order-btn" id="dishModalOrderBtn">SERVE TO MY TABLE ↗</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Master JavaScript Application -->
+  <script src="script.js"></script>
+</body>
+</html>

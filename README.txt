@@ -1,0 +1,1 @@
+ANI cinematic restaurant concept website. Open index.html in a browser. Food photography and fonts load from the internet. Includes scroll-linked parallax, reveal-on-scroll, dish image transitions, responsive layouts and reduced-motion support.
