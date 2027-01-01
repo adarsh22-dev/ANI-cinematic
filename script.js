@@ -422,9 +422,23 @@ document.addEventListener('DOMContentLoaded', () => {
   const stepsSection = document.getElementById('stepsSection');
   const stepsFilmstrip = document.getElementById('stepsFilmstrip');
   const stepsProgressFill = document.getElementById('stepsProgressFill');
+  const mobileStepsQuery = window.matchMedia('(max-width: 768px)');
   const kineticBlock = document.getElementById('kineticBlock');
   const maskParallaxBg = document.getElementById('maskParallaxBg');
   const bannerDishImg = document.getElementById('bannerDishImg');
+
+  function updateStepsProgress(progress) {
+    if (stepsProgressFill) {
+      stepsProgressFill.style.width = `${Math.max(0, Math.min(1, progress)) * 100}%`;
+    }
+  }
+
+  stepsFilmstrip?.addEventListener('scroll', () => {
+    if (mobileStepsQuery.matches) {
+      const maxScroll = stepsFilmstrip.scrollWidth - stepsFilmstrip.clientWidth;
+      updateStepsProgress(maxScroll > 0 ? stepsFilmstrip.scrollLeft / maxScroll : 0);
+    }
+  }, { passive: true });
 
   // Prepare Kinetic Typography Spans
   let kineticWordSpans = [];
@@ -489,15 +503,19 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // --- C. HORIZONTAL 5 STEPS SCROLL TRACK ---
     if (stepsSection && stepsFilmstrip) {
-      const sRect = stepsSection.getBoundingClientRect();
-      const sTotal = stepsSection.offsetHeight - window.innerHeight;
-      const sScrolled = -sRect.top;
-      const sProgress = Math.max(0, Math.min(1, sScrolled / sTotal));
+      if (mobileStepsQuery.matches) {
+        stepsFilmstrip.style.transform = '';
+        const maxScroll = stepsFilmstrip.scrollWidth - stepsFilmstrip.clientWidth;
+        updateStepsProgress(maxScroll > 0 ? stepsFilmstrip.scrollLeft / maxScroll : 0);
+      } else {
+        const sRect = stepsSection.getBoundingClientRect();
+        const sTotal = stepsSection.offsetHeight - window.innerHeight;
+        const sScrolled = -sRect.top;
+        const sProgress = Math.max(0, Math.min(1, sScrolled / sTotal));
 
-      const maxSlide = stepsFilmstrip.scrollWidth - window.innerWidth + (window.innerWidth * 0.12);
-      stepsFilmstrip.style.transform = `translateX(-${sProgress * maxSlide}px)`;
-      if (stepsProgressFill) {
-        stepsProgressFill.style.width = `${sProgress * 100}%`;
+        const maxSlide = stepsFilmstrip.scrollWidth - window.innerWidth + (window.innerWidth * 0.12);
+        stepsFilmstrip.style.transform = `translateX(-${sProgress * maxSlide}px)`;
+        updateStepsProgress(sProgress);
       }
     }
 
