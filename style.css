@@ -561,6 +561,10 @@ body[data-theme="cobalt"] .hero-scrub-canvas {
   padding: 18px 28px 18px 18px;
 }
 
+@media (min-width: 769px) {
+  .hero-copy { display: none; }
+}
+
 .hero-copy-meta {
   display: flex;
   align-items: center;
